@@ -7,6 +7,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>기기에 저장되는 게임 기록</h2>
 <p>게임 진행과 보상 중복 방지를 위해 진영, 장수와 카드, 재화, 전장 진행도, 임무와 보상 수령일, 설정 및 전투 통계를 기기에 저장합니다. 오류를 확인하기 위해 발생 시각, 오류 유형과 게임 코드의 함수 이름도 기기에 기록합니다. 이 기록은 앱 데이터를 지울 때까지 남을 수 있습니다. 운영체제 백업이나 클라우드 사본은 별도로 관리됩니다.</p>
 <p>리뷰 요청 간격을 조절하기 위해 기기에 최초 실행 시각, 실행 횟수, 요청 시각과 횟수, 업데이트 구분을 저장합니다. 플레이 분석에 동의하면 특별 임무의 열람·달성·수령과 영입 화면 이동, 리뷰 요청 시도 횟수를 Firebase에 전송합니다. 게임은 리뷰 작성 여부나 별점을 받지 않습니다.</p>
+<p>서신함은 만 16세 이상이 연결을 선택하면 Firebase 익명 인증으로 문의용 ID를 발급합니다. Google의 Cloud Firestore(서울)에 ID, 연결 시각, 보상 내용과 지급·수령 기록을 저장하여 문의 대응과 중복 지급 방지에 사용합니다. 연결 후 천하지도에서 주기적으로 서신을 조회합니다. 재설치 시 ID가 달라질 수 있습니다. 보상 기한이 지나도 지급 기록은 자동 삭제되지 않으며 서비스 종료 또는 확인된 삭제 요청 시 삭제합니다. 삭제는 문의용 ID와 함께 운영자에게 요청해 주세요. 이메일 문의 초안에는 앱 버전, 언어, 전장 번호와 만 16세 이상인 경우 기기 종류, 운영체제, 연결된 ID가 포함될 수 있습니다. 보내기 전에 수정하거나 취소할 수 있습니다.</p>
 <h2>선택형 분석과 오류 보고</h2>
 <p>설정 → 데이터 공유 설정 · 이용약관에서 각각 켜거나 끌 수 있습니다. 변경 후 앱을 다시 실행해 주세요. 선택을 철회해도 기본 플레이에는 영향이 없습니다.</p>
 <p><b>플레이 분석</b>을 허용하면 난이도와 이용 흐름을 개선하기 위해 Google Analytics for Firebase에 앱 설치 식별자, 기기·앱 정보, 세션, 훈련 시작과 종료, 전투 시작과 결과, 출전 장수의 게임 내 번호, 전투 시간 구간, 영입 횟수, 보상 이용, 광고 제안·요청·실패 유형과 혜택 종류, 일일 영입과 임무 갱신 기록 등을 전송합니다. 사용자 및 이벤트 기록에는 <a href="https://support.google.com/analytics/answer/7667196?hl=ko">분석 속성의 보관 설정</a>이 적용됩니다. 집계 통계는 별도로 남을 수 있습니다.</p>
@@ -30,6 +31,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>Records on your device</h2>
 <p>To save progress and prevent duplicate rewards, the game stores your faction, commanders, cards, currency, progress, missions, reward dates, preferences and battle statistics locally. Local troubleshooting logs may include timestamps, error types and game method names. These records can remain until you clear app data. System backups and cloud copies are separate.</p>
 <p>To space review prompts, the device stores first launch time, launch count, prompt times and count, and an update marker. With analytics enabled, Firebase receives special mission views, completion, claims, navigation to recruitment and review request attempts. The game does not receive ratings or learn whether a review was submitted.</p>
+<p>Players aged 16 or older can opt into the inbox. Firebase Anonymous Authentication issues a support ID. Google Cloud Firestore (Seoul) stores the ID, connection time, rewards, issuance and claim records for support and duplicate prevention. The map checks mail periodically after connection. Reinstallation may change the ID. Records outlast reward expiry and are deleted at service closure or upon a verified deletion request. Contact the operator with your support ID. An editable email draft includes version, language and stage, and for ages 16 and up may include device model, OS and linked ID. You can cancel before sending.</p>
 <h2>Optional analytics and crash reports</h2>
 <p>You can enable or withdraw each choice in Settings → Data sharing. Restart the game after changing these settings. Neither option is required for basic play.</p>
 <p><b>Gameplay analytics.</b> With your permission, Google Analytics for Firebase receives app instance identifiers, device and app details, sessions, tutorial activity, battle starts and outcomes, in-game general numbers, battle duration ranges, draw counts, rewards, ad offers, requests, failure categories and benefit types, daily recruitment and mission refreshes. We use these events to improve difficulty and game flow. User and event records follow the <a href="https://support.google.com/analytics/answer/7667196?hl=en">Analytics property retention settings</a>. Aggregated reports can remain separately.</p>
@@ -52,6 +54,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>端末に保存する記録</h2>
 <p>進行状況の保存と報酬の重複防止のため、陣営、武将、カード、通貨、進行度、任務、報酬の受取日、設定、戦闘統計を端末に保存します。不具合調査用の端末内ログには発生日時、エラーの種類、ゲーム内の関数名が含まれる場合があります。これらの記録はアプリデータを削除するまで残ることがあります。OSのバックアップやクラウド上のコピーは別に管理されます。</p>
 <p>レビュー依頼の間隔を調整するため、初回起動日時、起動回数、依頼日時と回数、更新区分を端末に保存します。分析に同意した場合、特別任務の閲覧・達成・報酬受取、登用画面への移動、レビュー依頼の試行回数を Firebase に送信します。ゲームは投稿の有無や評価を取得しません。</p>
+<p>16歳以上の方が書簡箱に接続すると、Firebase匿名認証で問い合わせIDを発行します。問い合わせ対応と重複防止のため、Google Cloud Firestore（ソウル）にID、接続日時、報酬と配布・受取記録を保存し、地図で定期的に新着を確認します。再インストールでIDが変わる場合があります。期限後も記録は残り、サービス終了時または確認済みの削除依頼に応じて削除します。IDを添えて運営者へご連絡ください。メール下書きにはバージョン、言語、戦場番号、16歳以上の場合は機種、OS、接続したIDが含まれることがあります。送信前に編集・取消が可能です。</p>
 <h2>任意のプレイ分析とエラー報告</h2>
 <p>設定 → データ共有設定でそれぞれ個別に許可または撤回できます。変更後はゲームを再起動してください。どちらも基本プレイには必要ありません。</p>
 <p>プレイ分析を許可すると、Google Analytics for Firebaseにアプリインスタンス識別子、端末・アプリ情報、セッション、チュートリアルの進行、戦闘開始・結果、使用武将のゲーム内番号、戦闘時間の区分、登用回数、報酬、広告の提示・リクエスト・失敗の分類・特典の種類、毎日の登用と任務の更新などを送信します。難易度とゲームの流れの改善に使用します。ユーザーとイベントの記録には<a href="https://support.google.com/analytics/answer/7667196">Analyticsのデータ保持設定</a>が適用されます。集計済みの統計は別途残る場合があります。</p>
@@ -74,6 +77,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>保存在设备上的记录</h2>
 <p>为保存进度和防止重复领取奖励，游戏在设备上保存阵营、武将、卡牌、货币、进度、任务、领奖日期、偏好设置和战斗统计。本机故障日志可能包括发生时间、错误类型和游戏函数名称。这些记录可能保留至清除应用数据。系统备份和云端副本另行管理。</p>
 <p>为控制评价邀请频率，设备会保存首次启动时间、启动次数、邀请时间和次数及更新标记。若同意分析，特别任务的查看、完成、领奖、进入招募页面及评价邀请尝试次数会发送至 Firebase。游戏不会获知是否提交了评价或星级。</p>
+<p>年满16岁可自愿连接信箱，通过 Firebase 匿名认证获取客服ID。为提供支持和防止重复领取，Google Cloud Firestore（首尔）存储ID、连接时间、奖励内容及发放与领取记录。连接后在地图定期查收。重装后ID可能改变。奖励过期后记录仍保留，服务终止或核实删除申请后删除。请提供客服ID联系运营者。邮件草稿包含版本、语言和关卡，年满16岁还可能包含机型、系统和已连接ID。发送前可修改或取消。</p>
 <h2>可选的游戏分析和错误报告</h2>
 <p>您可以在设置 → 数据共享设置分别开启或撤回授权。更改后请重启游戏。关闭这两项不会影响基础游戏功能。</p>
 <p>您同意分析后，Google Analytics for Firebase 会收到应用实例标识符、设备及应用信息、会话、新手教程进度、战斗开始和结果、出战武将编号、战斗时长区间、招募次数、奖励、广告提示、请求、失败类别和权益类型、每日招募及任务刷新等记录，用于改善难度和游戏流程。用户和事件记录遵循<a href="https://support.google.com/analytics/answer/7667196">Analytics 的数据保留设置</a>。汇总统计可能另行保留。</p>
@@ -96,6 +100,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>儲存在裝置上的紀錄</h2>
 <p>為保存進度和防止重複領取獎勵，遊戲在裝置上儲存陣營、武將、卡牌、貨幣、進度、任務、領獎日期、偏好設定和戰鬥統計。裝置上的除錯紀錄可能包括發生時間、錯誤類型和遊戲函式名稱。這些紀錄可能保留至清除應用程式資料。系統備份和雲端副本另行管理。</p>
 <p>為控制評價邀請頻率，裝置會儲存首次啟動時間、啟動次數、邀請時間與次數及更新標記。若同意分析，特別任務的查看、完成、領獎、進入招募頁面及評價邀請嘗試次數會傳送至 Firebase。遊戲不會得知是否提交了評價或星級。</p>
+<p>年滿16歲可自願連線信箱，透過 Firebase 匿名驗證取得客服ID。為提供支援並防止重複領取，Google Cloud Firestore（首爾）儲存ID、連線時間、獎勵內容及發放與領取紀錄。連線後在地圖定期查收。重新安裝後ID可能改變。獎勵過期後紀錄仍保留，服務終止或核實刪除申請後刪除。請提供客服ID聯絡營運者。郵件草稿包含版本、語言和關卡，年滿16歲還可能包含機型、系統和已連線ID。寄出前可修改或取消。</p>
 <h2>選用的遊戲分析和錯誤報告</h2>
 <p>您可以在設置 → 數據共享設置分別啟用或撤回授權。變更後請重新啟動遊戲。關閉這兩項不會影響基本遊戲功能。</p>
 <p>您同意分析後，Google Analytics for Firebase 會收到應用程式執行個體識別碼、裝置及應用程式資訊、工作階段、新手教學進度、戰鬥開始和結果、出戰武將編號、戰鬥時間區間、招募次數、獎勵、廣告提示、請求、失敗類別和權益類型、每日招募及任務更新等紀錄，用於改善難度和遊戲流程。使用者和事件紀錄依照<a href="https://support.google.com/analytics/answer/7667196">Analytics 的資料保留設定</a>處理。彙整統計可能另行保留。</p>
@@ -118,6 +123,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>Dữ liệu trên thiết bị</h2>
 <p>Để lưu tiến độ và tránh cấp thưởng trùng, trò chơi lưu trên máy phe, võ tướng, thẻ, tiền, tiến độ, nhiệm vụ, ngày nhận thưởng, tùy chọn và thống kê trận đấu. Nhật ký chẩn đoán cục bộ có thể chứa thời gian, loại lỗi và tên hàm của trò chơi. Dữ liệu có thể còn đến khi bạn xóa dữ liệu ứng dụng. Bản sao lưu hệ thống và bản trên đám mây được quản lý riêng.</p>
 <p>Để giãn cách lời mời đánh giá, thiết bị lưu thời điểm mở lần đầu, số lần mở, thời điểm và số lần mời cùng dấu mốc cập nhật. Nếu bạn cho phép phân tích, Firebase sẽ nhận sự kiện xem, hoàn thành, nhận thưởng nhiệm vụ đặc biệt, chuyển đến màn hình chiêu mộ và số lần gửi lời mời đánh giá. Trò chơi không biết bạn đã đánh giá hay chưa hoặc chấm bao nhiêu sao.</p>
+<p>Người từ 16 tuổi có thể kết nối hộp thư để nhận ID hỗ trợ qua Firebase Authentication ẩn danh. Google Cloud Firestore (Seoul) lưu ID, thời điểm kết nối, quà và lịch sử gửi, nhận để hỗ trợ và tránh nhận trùng. Bản đồ kiểm tra thư định kỳ. Cài lại có thể đổi ID. Dữ liệu còn sau khi quà hết hạn và được xóa khi dịch vụ kết thúc hoặc yêu cầu xóa được xác minh. Hãy gửi ID cho nhà vận hành. Thư nháp chứa phiên bản, ngôn ngữ, màn chơi và với người từ 16 tuổi có thể có mẫu máy, hệ điều hành và ID. Bạn có thể sửa hoặc hủy trước khi gửi.</p>
 <h2>Phân tích và báo cáo lỗi tùy chọn</h2>
 <p>Tại Cài đặt → Chia sẻ dữ liệu, bạn có thể bật hoặc rút lại từng lựa chọn. Hãy khởi động lại trò chơi sau khi thay đổi. Cả hai đều không bắt buộc để chơi cơ bản.</p>
 <p>Khi bạn cho phép phân tích, Google Analytics for Firebase nhận mã nhận dạng phiên bản ứng dụng đã cài đặt, thông tin thiết bị và ứng dụng, phiên, hoạt động hướng dẫn, lúc bắt đầu và kết quả trận đấu, số hiệu tướng trong trò chơi, khoảng thời lượng trận, số lượt chiêu mộ, thưởng, đề nghị và yêu cầu quảng cáo, nhóm lỗi và loại quyền lợi, chiêu mộ hằng ngày và làm mới nhiệm vụ. Chúng tôi dùng dữ liệu để cải thiện độ khó và trải nghiệm chơi. Hồ sơ người dùng và sự kiện tuân theo <a href="https://support.google.com/analytics/answer/7667196">cài đặt lưu giữ của Analytics</a>. Báo cáo tổng hợp có thể được lưu riêng.</p>
@@ -140,6 +146,7 @@ article{padding-top:14px}article:lang(ko){word-break:keep-all}article:not(:lang(
 <h2>ข้อมูลในเครื่อง</h2>
 <p>เพื่อบันทึกความคืบหน้าและป้องกันการรับรางวัลซ้ำ เกมเก็บฝ่าย ขุนพล การ์ด เงินในเกม ความคืบหน้า ภารกิจ วันที่รับรางวัล การตั้งค่า และสถิติการต่อสู้ในเครื่อง บันทึกวินิจฉัยในเครื่องอาจมีเวลา ประเภทข้อผิดพลาด และชื่อฟังก์ชันของเกม ข้อมูลอาจอยู่จนกว่าจะล้างข้อมูลแอป สำเนาสำรองของระบบและคลาวด์จัดการแยกกัน</p>
 <p>อุปกรณ์จะบันทึกเวลาเปิดครั้งแรก จำนวนครั้งที่เปิด เวลาและจำนวนครั้งที่ขอรีวิว และข้อมูลรุ่นอัปเดตเพื่อเว้นระยะการขอรีวิว หากยินยอมให้วิเคราะห์ เกมจะส่งข้อมูลการดู การทำสำเร็จ การรับรางวัลภารกิจพิเศษ การไปหน้ารับสมัคร และจำนวนครั้งที่ขอรีวิวไปยัง Firebase เกมไม่ทราบว่าคุณส่งรีวิวหรือให้คะแนนเท่าใด</p>
+<p>ผู้ที่อายุ 16 ปีขึ้นไปเลือกเชื่อมต่อกล่องจดหมายเพื่อรับ ID ผ่าน Firebase Authentication แบบไม่ระบุตัวตนได้ Google Cloud Firestore (โซล) เก็บ ID เวลาเชื่อมต่อ รางวัลและประวัติการส่งและรับเพื่อช่วยเหลือและป้องกันการรับซ้ำ ระบบตรวจจดหมายเป็นระยะบนแผนที่ การติดตั้งใหม่อาจเปลี่ยน ID ข้อมูลยังคงอยู่หลังรางวัลหมดอายุและจะถูกลบเมื่อปิดบริการหรือยืนยันคำขอลบ โปรดติดต่อผู้ดูแลพร้อม ID ร่างอีเมลระบุเวอร์ชัน ภาษา ด่าน และสำหรับผู้มีอายุ 16 ปีขึ้นไปอาจมีรุ่นอุปกรณ์ ระบบและ ID แก้ไขหรือยกเลิกได้ก่อนส่ง</p>
 <h2>ตัวเลือกวิเคราะห์การเล่นและรายงานข้อผิดพลาด</h2>
 <p>เปิดหรือถอนความยินยอมแต่ละรายการได้ที่ ตั้งค่า → การแชร์ข้อมูล โปรดเปิดเกมใหม่หลังเปลี่ยนการตั้งค่า ไม่จำเป็นต้องเปิดทั้งสองรายการเพื่อเล่นเกมพื้นฐาน</p>
 <p>เมื่อคุณอนุญาตให้วิเคราะห์ Google Analytics for Firebase จะรับรหัสอินสแตนซ์ของแอป ข้อมูลเครื่องและแอป เซสชัน กิจกรรมฝึกเล่น การเริ่มและผลการต่อสู้ หมายเลขขุนพลในเกม ช่วงระยะเวลาการต่อสู้ จำนวนครั้งที่สุ่ม รางวัล ข้อเสนอและคำขอโฆษณา ประเภทความล้มเหลวและสิทธิประโยชน์ การรับสมัครรายวัน และการรีเฟรชภารกิจ เราใช้ข้อมูลเพื่อปรับความยากและลำดับการเล่น การเก็บข้อมูลผู้ใช้และเหตุการณ์เป็นไปตาม<a href="https://support.google.com/analytics/answer/7667196">การตั้งค่าการเก็บข้อมูลของ Analytics</a> รายงานสรุปอาจคงอยู่แยกต่างหาก</p>
